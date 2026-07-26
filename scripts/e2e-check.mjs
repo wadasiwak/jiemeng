@@ -62,16 +62,21 @@ try {
     if (!detailText.includes(label)) fail(`條目頁缺「${label}」`)
   }
 
-  // 3. 分類 → 條目 → 相關符號互連（空卡隱藏：動物類目前只收錄 1 條）
+  // 3. 分類 → 條目 → 相關符號互連（內容已全量：動物類 30 條）
   await page.goto(`${BASE_URL}#browse/animal`)
   await page.reload()
   await page.waitForSelector('.symbol-grid', { timeout: 3000 })
   const cards = await page.$$('.symbol-card')
-  if (cards.length !== 1) fail(`動物類已收錄 1 條，空卡應隱藏，實得 ${cards.length} 張卡`)
-  await page.click('.symbol-card')
+  if (cards.length !== 30) fail(`動物類應收錄 30 條，實得 ${cards.length} 張卡`)
+  const snakeCard = await page.$$eval('.symbol-card', (els) => {
+    const i = els.findIndex((e) => e.textContent.includes('蛇'))
+    return i
+  })
+  if (snakeCard < 0) fail('動物類卡片中找不到蛇')
+  await (await page.$$('.symbol-card'))[snakeCard].click()
   await page.waitForSelector('.symbol-head', { timeout: 3000 })
   const h2 = await page.textContent('.symbol-head h2')
-  if (h2 !== '蛇') fail(`動物類唯一條目應為蛇，實得 ${h2}`)
+  if (h2 !== '蛇') fail(`點擊蛇卡片應開蛇條目，實得 ${h2}`)
   const chips = await page.$$('.related-block .chip')
   if (chips.length < 1) fail('蛇的相關符號應至少 1 個有內容（被追）')
   await chips[0].click()
