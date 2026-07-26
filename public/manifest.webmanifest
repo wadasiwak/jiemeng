@@ -1,0 +1,14 @@
+{
+  "name": "解夢辭典",
+  "short_name": "解夢",
+  "description": "夢境符號辭典：傳統民俗說法與現代白話視角雙解讀，附每日一夢、夢境日記與 AI 深度解析",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#131226",
+  "theme_color": "#131226",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
